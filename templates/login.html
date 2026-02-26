@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block title %}Login - EventProject{% endblock %}
+{% block content %}
+<style>
+  .login-bg {
+    min-height: 100vh;
+    background: linear-gradient(120deg, #45044d 0%, #2d41fc 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .login-glow1, .login-glow2 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.7;
+    z-index: 0;
+    animation: floatGlow 8s infinite alternate;
+  }
+  .login-glow1 { top: 10%; left: 10%; width: 250px; height: 250px; background: #f093fb; }
+  .login-glow2 { bottom: 10%; right: 10%; width: 200px; height: 200px; background: #f5576c; }
+  @keyframes floatGlow {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(30px); }
+  }
+  .login-card {
+    background: rgba(255,255,255,0.97);
+    border-radius: 2rem;
+    box-shadow: 0 8px 32px rgba(240,147,251,0.12);
+    padding: 2.5rem 2rem;
+    max-width: 400px;
+    width: 100%;
+    z-index: 2;
+    position: relative;
+    animation: fadeIn 1.2s;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .login-card h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #f5576c;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    justify-content: center;
+  }
+  .login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .login-card input {
+    border: 1.5px solid #e0e0e0;
+    border-radius: 0.7rem;
+    padding: 1rem;
+    font-size: 1.1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(240,147,251,0.05);
+  }
+  .login-card input:focus {
+    border-color: #f093fb;
+    box-shadow: 0 0 0 2px #f093fb33;
+    outline: none;
+  }
+  .login-card .btn-primary {
+    background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    padding: 1rem 2rem;
+    border-radius: 0.7rem;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 12px rgba(240,147,251,0.12);
+    transition: background 0.2s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    justify-content: center;
+  }
+  .login-card .btn-primary:hover {
+    background: linear-gradient(90deg, #f5576c 0%, #f093fb 100%);
+    transform: scale(1.04);
+  }
+</style>
+<div class="login-bg">
+  <div class="login-glow1"></div>
+  <div class="login-glow2"></div>
+  <div class="login-card">
+    <h2><span style="font-size:2rem;">&#128274;</span> Login</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary w-100"><span style="font-size:1.2rem;">&#128274;</span> Login</button>
+    </form>
+    {% if form.errors %}
+      <div class="alert alert-danger mt-3">
+        <ul>
+          {% for field in form %}
+            {% for error in field.errors %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          {% endfor %}
+          {% for error in form.non_field_errors %}
+            <li>{{ error }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

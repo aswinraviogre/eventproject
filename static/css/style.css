@@ -1,0 +1,66 @@
+body { font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+.py-5 { padding-top: 3rem !important; padding-bottom: 3rem !important; }
+
+/* Navbar customizations */
+.navbar-brand { color: #0d6efd !important; }
+.navbar .nav-link { color: #444 !important; }
+.navbar .nav-link.active { color: #0d6efd !important; font-weight: 600; }
+.navbar { background: linear-gradient(180deg, #ffffff 0%, #fbfbfd 100%); }
+
+@media (max-width: 575px) {
+	.navbar .nav-link { padding-left: 0.25rem; padding-right: 0.25rem; }
+}
+
+/* Carousel sizing and captions */
+.carousel-item img { height: 400px; object-fit: cover; }
+.carousel-caption { background: rgba(0,0,0,0.35); padding: 0.75rem 1rem; border-radius: 0.5rem; }
+
+/* Modern Booking Form Styles */
+.booking-container {
+	max-width: 500px;
+	margin: 2rem auto;
+	background: #fff;
+	box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+	border-radius: 1rem;
+	padding: 2rem 2.5rem;
+}
+.booking-container h2 {
+	font-size: 2rem;
+	font-weight: 700;
+	margin-bottom: 1.5rem;
+	color: #0d6efd;
+}
+.booking-container form {
+	display: flex;
+	flex-direction: column;
+	gap: 1.2rem;
+}
+.booking-container input,
+.booking-container select,
+.booking-container textarea {
+	border: 1px solid #e0e0e0;
+	border-radius: 0.5rem;
+	padding: 0.75rem;
+	font-size: 1rem;
+	transition: border-color 0.2s;
+}
+.booking-container input:focus,
+.booking-container select:focus,
+.booking-container textarea:focus {
+	border-color: #0d6efd;
+	outline: none;
+}
+.booking-container .btn-primary {
+	background: linear-gradient(90deg, #0d6efd 0%, #3b82f6 100%);
+	border: none;
+	color: #fff;
+	font-weight: 600;
+	padding: 0.75rem 1.5rem;
+	border-radius: 0.5rem;
+	font-size: 1.1rem;
+	box-shadow: 0 2px 8px rgba(13,110,253,0.08);
+	transition: background 0.2s;
+}
+.booking-container .btn-primary:hover {
+	background: linear-gradient(90deg, #3b82f6 0%, #0d6efd 100%);
+} 

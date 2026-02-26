@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Events - EventProject{% endblock %}
+
+{% block content %}
+<style>
+  .events-bg {
+    min-height: 100vh;
+    background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+    padding: 2rem 0 4rem 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .events-glow1, .events-glow2 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.5;
+    z-index: 0;
+    animation: floatGlow 8s infinite alternate;
+  }
+  .events-glow1 { top: 5%; left: 5%; width: 300px; height: 300px; background: #f6d365; }
+  .events-glow2 { bottom: 5%; right: 5%; width: 220px; height: 220px; background: #fda085; }
+  @keyframes floatGlow {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(30px); }
+  }
+  .event-card {
+    background: rgba(255,255,255,0.97);
+    border-radius: 1.5rem;
+    box-shadow: 0 8px 32px rgba(253,160,133,0.12);
+    transition: transform 0.2s, box-shadow 0.2s;
+    overflow: hidden;
+    position: relative;
+    animation: fadeIn 1.2s;
+  }
+  .event-card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 16px 40px rgba(253,160,133,0.18);
+  }
+  .event-card .card-img-top {
+    height: 220px;
+    object-fit: cover;
+    border-top-left-radius: 1.5rem;
+    border-top-right-radius: 1.5rem;
+    border-bottom: 4px solid #fda085;
+  }
+  .event-card .card-body {
+    padding: 1.5rem 1.2rem;
+    text-align: center;
+  }
+  .event-card .card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fda085;
+    margin-bottom: 0.7rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+  .event-card .card-title .icon {
+    font-size: 1.5rem;
+  }
+  .event-card .card-text {
+    color: #444;
+    font-size: 1.08rem;
+  }
+</style>
+<div class="events-bg">
+  <div class="events-glow1"></div>
+  <div class="events-glow2"></div>
+  <h2 class="text-center mb-5" style="font-size:2.5rem; font-weight:800; color:#fda085; letter-spacing:1px;">&#127881; Upcoming Events &#127881;</h2>
+  <div class="row justify-content-center">
+    {% for event in events %}
+      <div class="col-md-4 mb-4 d-flex align-items-stretch">
+        <div class="card event-card w-100">
+          <img src="{{ event.img.url }}" class="card-img-top" alt="{{ event.name }}">
+          <div class="card-body">
+            <h5 class="card-title"><span class="icon">&#127881;</span> {{ event.name }}</h5>
+            <p class="card-text">{{ event.desc }}</p>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
